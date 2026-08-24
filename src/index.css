@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
+/*
+  Design tokens
+  Theme echoes InfraTrack: cyan accent on light surfaces,
+  Playfair Display headlines + Inter body.
+
+  Radius rule (applied everywhere):
+    cards / media panels  -> rounded-[20px]
+    elements nested inside -> rounded-xl (12px)
+    buttons & chips        -> full pill
+*/
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, serif;
+
+  --color-paper: #f7f9fa;
+  --color-surface: #ffffff;
+  --color-ink: #0c1a1f;
+  --color-ink-soft: #465d66;
+  --color-line: #e2e9ec;
+  --color-accent: #0891b2;
+  --color-accent-deep: #0e7490;
+  --color-accent-bright: #22d3ee;
+
+  --shadow-lift: 0 18px 44px -16px rgb(8 145 178 / 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #aeeaf6;
+  color: var(--color-ink);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 2px;
+}
+
+/* Subtle blueprint grid for the hero backdrop */
+.bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(12 26 31 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(12 26 31 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
