@@ -1,67 +1,156 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/jetbrains-mono';
 
 /*
-  Design tokens
-  Theme echoes InfraTrack: cyan accent on light surfaces,
-  Playfair Display headlines + Inter body.
-
-  Radius rule (applied everywhere):
-    cards / media panels  -> rounded-[20px]
-    elements nested inside -> rounded-xl (12px)
-    buttons & chips        -> full pill
+  Built to the taste-skill rules (Leonxlnx/taste-skill 2.5), applied by hand.
+  Kind: software (data and AI tools). Palette: stone-blueprint. Pairing: manrope + JetBrains Mono.
+  Radius: soft 8/12/20. Buttons: solid. Rhythm: dark-band. Footer: footer-dark, close-type.
 */
-
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-paper: #f7f9fa;
-  --color-surface: #ffffff;
-  --color-ink: #0c1a1f;
-  --color-ink-soft: #465d66;
-  --color-line: #e2e9ec;
-  --color-accent: #0891b2;
-  --color-accent-deep: #0e7490;
-  --color-accent-bright: #22d3ee;
-
-  --shadow-lift: 0 18px 44px -16px rgb(8 145 178 / 0.22);
+  --color-bg: #dfdedb;
+  --color-surface: #d3d2ce;
+  --color-card: #ecebe7;
+  --color-ink: #26251e;
+  --color-muted: #5f5d55;
+  --color-line: rgb(38 37 30 / 0.14);
+  --color-action: #2456d6;
+  --color-action-ink: #ffffff;
+  --color-dark: #26251e;
+  --color-dark-ink: #efeee9;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+:root {
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+}
+@media (max-width: 1023px) {
+  :root { --gut: 48px; }
+}
+@media (max-width: 639px) {
+  :root { --nav: 56px; --padt: 96px; --padb: 48px; --gut: 24px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
 }
-
+html { scroll-padding-top: 0; scroll-behavior: auto; }
 body {
-  background-color: var(--color-paper);
+  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: #aeeaf6;
-  color: var(--color-ink);
+/* One wrap: equal left and right edges everywhere. */
+.wrap {
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--gut));
+  margin-inline: auto;
+  padding-inline: var(--gut);
+  position: relative;
+  z-index: 1;
 }
 
-*:focus-visible {
-  outline: 2px solid var(--color-accent-deep);
-  outline-offset: 2px;
+/* One section per screen: exactly 1 or 2 screens from 1024 up, grows below. */
+.section {
+  padding-top: var(--padt);
+  padding-bottom: var(--padb);
+  min-height: calc(var(--h, 1) * 100lvh);
+}
+@media (min-width: 1024px) {
+  .section { height: calc(var(--h, 1) * 100svh); min-height: 0; overflow: clip; }
+}
+.g2 { display: grid; grid-template-rows: 1fr 1fr; height: 100%; }
+.g2 > :last-child { padding-top: var(--padt); }
+@media (max-width: 1023px) {
+  .g2 { display: block; }
+  .g2 > :last-child { padding-top: 64px; }
 }
 
-/* Subtle blueprint grid for the hero backdrop */
-.bg-blueprint {
-  background-image:
-    linear-gradient(to right, rgb(12 26 31 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(12 26 31 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+.h1 { font-size: clamp(38px, 3.4vw + 24px, 72px); line-height: 1.04; letter-spacing: -0.045em; }
+.h2 { font-size: clamp(30px, 1.6vw + 24px, 48px); line-height: 1.1; letter-spacing: -0.035em; }
+.h3 { font-size: clamp(20px, 0.4vw + 18px, 24px); line-height: 1.25; letter-spacing: -0.02em; }
+.lead { font-size: clamp(18px, 0.3vw + 17px, 20px); line-height: 1.55; max-width: 34em; }
+.label { font-size: 13px; font-weight: 500; color: var(--color-muted); }
+.measure { max-width: 62ch; }
+
+@layer components {
+/* Buttons: one primary, one secondary, 44px, step on hover, press on click. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 24px; border-radius: 8px;
+  font-size: 16px; font-weight: 500; white-space: nowrap; text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn--primary { background: var(--color-action); color: var(--color-action-ink); }
+.btn--primary:hover { background: #1c47b8; }
+.btn--secondary { border: 1px solid rgb(38 37 30 / 0.35); color: var(--color-ink); }
+.btn--secondary:hover { border-color: var(--color-ink); }
+.on-dark .btn--secondary { border-color: rgb(239 238 233 / 0.4); color: var(--color-dark-ink); }
+.on-dark .btn--secondary:hover { border-color: var(--color-dark-ink); }
+@media (max-width: 639px) {
+  .btn-row .btn { width: 100%; }
+}
+
+/* Links: underline draws on hover. */
+.link {
+  color: var(--color-action); font-weight: 500; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 220ms ease;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.link:hover { background-size: 100% 1px; }
+.on-dark .link { color: #9db6f5; }
+
+/* Cards: one recipe, lift 2px when linked. */
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 20px; }
+.card--lift { transition: transform 200ms ease, box-shadow 200ms ease; }
+.card--lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(38 37 30 / 0.45); }
+
+/* App frame for live product UI. */
+.app-frame { background: #f7f7f5; border: 1px solid var(--color-line); border-radius: 16px; overflow: hidden; }
+
+}
+
+/* Hero entrance, once on load. */
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+[data-enter] > * { animation: enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-enter] > *:nth-child(2) { animation-delay: 80ms; }
+[data-enter] > *:nth-child(3) { animation-delay: 160ms; }
+[data-enter] > *:nth-child(4) { animation-delay: 240ms; }
+[data-enter] > *:nth-child(5) { animation-delay: 320ms; }
+
+/* Card loop: the matching pulse runs along the diagram lines, 3 s. */
+@keyframes pulse-run { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+.pulse { stroke-dasharray: 8 112; animation: pulse-run 3s linear infinite; }
+.loop-host:hover .pulse { animation-duration: 3s; animation-delay: -0s; }
+
+/* Score bars fill once the hero has entered. */
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-fill { transform-origin: left; animation: fill 900ms 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.icon { display: inline-block; width: 28px; height: 28px; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; background: var(--c); }
+
+.skip-link { position: absolute; left: var(--gut); top: 12px; transform: translateY(-200%); background: var(--color-ink); color: var(--color-dark-ink); padding: 10px 16px; border-radius: 8px; z-index: 20; }
+.skip-link:focus { transform: none; }
+
+*:focus-visible { outline: 2px solid var(--color-action); outline-offset: 3px; border-radius: 4px; }
+::selection { background: #c9d6f7; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
