@@ -50,9 +50,8 @@ function Nav({ c, lang, setLang }) {
     <header className="fixed inset-x-0 top-0 z-10 h-[var(--nav)] border-b border-line bg-bg">
       <div className="wrap flex h-full items-center justify-between gap-4">
         <a className="skip-link" href="#top">{c.skip}</a>
-        <a href="#top" className="flex items-center gap-2.5 text-[20px] font-medium tracking-tight">
-          <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg bg-ink text-[15px] font-semibold text-dark-ink">N</span>
-          <span className="hidden sm:inline">{profile.short}</span>
+        <a href="#top" className="flex min-h-11 items-center whitespace-nowrap text-[17px] font-medium tracking-tight sm:text-[20px]">
+          <span>{profile.short}</span>
         </a>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-[15px] font-medium">
