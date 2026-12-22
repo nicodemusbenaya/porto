@@ -13,12 +13,12 @@ export const profile = {
 export const t = {
   en: {
     nav: { pln: 'PLN', projects: 'Projects', experience: 'Experience', tools: 'Tools' },
-    title: 'Data and AI engineer in Jakarta',
+    title: 'Data analyst in Jakarta',
     cv: 'Download CV',
     skip: 'Skip to content',
     langLabel: 'Language',
     hero: {
-      notice: 'Data and AI engineer in Jakarta, intern at PT PLN (Persero) UPS',
+      notice: 'Data analyst in Jakarta, intern at PT PLN (Persero) UPS',
       hi: 'Hi, I’m Nicodemus.',
       h1: 'I turn messy data into tools people use.',
       mascot: 'A cheerful 3D robot made of database discs, with a plug for a tail, holding a small bar chart',
@@ -77,12 +77,12 @@ export const t = {
   },
   id: {
     nav: { pln: 'PLN', projects: 'Proyek', experience: 'Pengalaman', tools: 'Perkakas' },
-    title: 'Data dan AI engineer di Jakarta',
+    title: 'Data analyst di Jakarta',
     cv: 'Unduh CV',
     skip: 'Langsung ke isi',
     langLabel: 'Bahasa',
     hero: {
-      notice: 'Data dan AI engineer di Jakarta, magang di PT PLN (Persero) UPS',
+      notice: 'Data analyst di Jakarta, magang di PT PLN (Persero) UPS',
       hi: 'Halo, saya Nicodemus.',
       h1: 'Saya mengubah data berantakan jadi alat yang dipakai orang.',
       mascot: 'Robot 3D ceria dari tumpukan cakram database, berekor colokan listrik, membawa diagram batang kecil',
