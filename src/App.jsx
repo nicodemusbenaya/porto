@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
+import Mascot from './Mascot.jsx'
 import { certs, plnLinks, profile, projects, roles, smallProjects, t as copy, tools } from './content.js'
-import { Bars, Forecast, MapViz, Pipeline } from './visuals.jsx'
 
 const LANGS = ['en', 'id']
 
@@ -71,7 +71,7 @@ function Nav({ c, lang, setLang }) {
   )
 }
 
-/* The hero picture: the competency matching app as live HTML. */
+/* The competency matching app as live HTML, with sample rows. */
 function MatchingApp({ a }) {
   const rows = [
     { unit: 'Pemeliharaan gardu distribusi', score: 86, kind: 'strong' },
@@ -115,7 +115,7 @@ function MatchingApp({ a }) {
                   </div>
                 </td>
                 <td className="py-3 text-right">
-                  <span className={`inline-block rounded-md px-2 py-0.5 text-[13px] font-medium ${tone[r.kind]}`}>{label[r.kind]}</span>
+                  <span className={`inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-[13px] font-medium ${tone[r.kind]}`}>{label[r.kind]}</span>
                 </td>
               </tr>
             ))}
@@ -137,21 +137,23 @@ function MatchingApp({ a }) {
   )
 }
 
-function Hero({ c, a }) {
+function Hero({ c }) {
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col pb-16 pt-[calc(var(--nav)+48px)] lg:h-[100svh]">
-      <div className="wrap grid flex-1 content-start items-start gap-12 lg:grid-cols-12">
+    <section id="top" className="on-color relative flex flex-col overflow-hidden bg-action pt-[var(--nav)] text-white lg:min-h-[100svh]">
+      <div className="wrap grid flex-1 items-center gap-6 pb-10 pt-12 lg:grid-cols-12 lg:py-10">
         <div data-enter className="lg:col-span-6">
-          <p className="text-[14px] text-muted">{c.hero.notice}</p>
-          <h1 className="h1 mt-4">{c.hero.h1}</h1>
-          <p className="lead mt-6 text-ink">{c.hero.lead}</p>
+          <p className="font-medium text-[#dbe5ff]">{c.hero.notice}</p>
+          <h1 className="h1 mt-4">
+            <span className="block text-sun">{c.hero.hi}</span> {c.hero.h1}
+          </h1>
+          <p className="lead mt-6">{c.hero.lead}</p>
           <div className="btn-row mt-9 flex flex-wrap gap-3">
             <a href={profile.cv} download className="btn btn--primary">{c.cv}</a>
             <a href="#projects" className="btn btn--secondary">{c.hero.secondary}</a>
           </div>
         </div>
-        <div data-enter className="lg:col-span-6">
-          <MatchingApp a={a} />
+        <div className="lg:col-span-6">
+          <Mascot alt={c.hero.mascot} />
         </div>
       </div>
     </section>
@@ -194,34 +196,9 @@ function PhoneChecklist({ lang }) {
   )
 }
 
-/* Diagram card: one input, one processor, three lanes, with pulses. */
-function MatchDiagram({ d }) {
-  const ys = [50, 150, 250]
-  return (
-    <div className="loop-host card p-6 md:p-10">
-      <svg viewBox="0 0 520 300" className="h-auto w-full" role="img" aria-label={`${d.input} → ${d.engine}`}>
-        <rect x="4" y="128" width="130" height="44" rx="10" fill="#f7f7f5" stroke="rgb(38 37 30 / .25)" />
-        <text x="69" y="155" textAnchor="middle" fontSize="14" fill="#26251e" fontFamily="Manrope Variable">{d.input}</text>
-        <path d="M134 150 H176" stroke="rgb(38 37 30 / .3)" />
-        <path className="pulse" d="M134 150 H176" stroke="#2456d6" strokeWidth="2.5" />
-        <rect x="176" y="118" width="150" height="64" rx="12" fill="#26251e" />
-        <foreignObject x="182" y="122" width="138" height="56">
-          <div style={{ color: '#efeee9', font: '500 13px/1.3 "Manrope Variable"', height: '100%', display: 'grid', placeItems: 'center', textAlign: 'center' }}>{d.engine}</div>
-        </foreignObject>
-        {ys.map((y, i) => (
-          <g key={y}>
-            <path d={`M326 150 C360 150, 360 ${y}, 392 ${y}`} fill="none" stroke="rgb(38 37 30 / .3)" />
-            <path className="pulse" style={{ animationDelay: `${i * 0.4}s` }} d={`M326 150 C360 150, 360 ${y}, 392 ${y}`} fill="none" stroke={['#2a8a4b', '#c58a12', '#8a877d'][i]} strokeWidth="2.5" />
-            <rect x="392" y={y - 18} width="124" height="36" rx="8" fill="#f7f7f5" stroke="rgb(38 37 30 / .2)" />
-            <circle cx="406" cy={y} r="4" fill={['#2a8a4b', '#c58a12', '#8a877d'][i]} />
-            <foreignObject x="414" y={y - 16} width="100" height="32">
-              <div style={{ color: '#26251e', font: '500 11.5px/1.2 "Manrope Variable"', height: '100%', display: 'flex', alignItems: 'center' }}>{d.lanes[i]}</div>
-            </foreignObject>
-          </g>
-        ))}
-      </svg>
-    </div>
-  )
+/* A rendered 3D scene. Sources live in tools/3d. */
+function Scene({ name, className = '', alt = '' }) {
+  return <img src={`/3d/${name}.webp`} alt={alt} width="1000" height="1000" loading="lazy" decoding="async" className={`scene ${className}`} />
 }
 
 function Facts({ items }) {
@@ -237,12 +214,12 @@ function Facts({ items }) {
 function Pln({ c, lang }) {
   const p = c.pln
   return (
-    <section id="pln" className="section bg-surface" style={{ '--h': 2 }}>
-      <div className="wrap g2">
-        <div className="grid content-start gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <h2 className="h2">{p.h2} <span className="text-muted">{p.muted}</span></h2>
-            <h3 className="h3 mt-12">{p.hygiene.h3}</h3>
+    <div id="pln">
+      <section className="section section--screen bg-mint">
+        <div className="wrap grid items-center gap-10 xl:grid-cols-12">
+          <div className="xl:col-span-5">
+            <h2 className="h2">{p.h2} {p.muted}</h2>
+            <h3 className="h3 mt-10">{p.hygiene.h3}</h3>
             <p className="measure mt-3">{p.hygiene.body}</p>
             <Facts items={p.hygiene.facts} />
             <div className="mt-5 flex flex-wrap gap-x-6">
@@ -250,46 +227,46 @@ function Pln({ c, lang }) {
               <a className="link gap-1.5" href={plnLinks.hygieneRepo} target="_blank" rel="noreferrer">{p.code} <Arrow /></a>
             </div>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div className="grid items-center sm:grid-cols-[1fr_300px] xl:col-span-7">
+            <Scene name="hygiene" className="sm:w-[116%] sm:max-w-none" />
             <PhoneChecklist lang={lang} />
           </div>
         </div>
-        <div className="grid content-start gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <MatchDiagram d={p.diagram} />
-          </div>
-          <div className="lg:col-span-5">
-            <h3 className="h3">{p.matching.h3}</h3>
-            <p className="measure mt-3">{p.matching.body}</p>
+      </section>
+      <section className="section section--screen bg-lilac">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:order-2 lg:col-span-5 lg:pl-6">
+            <Scene name="matching" className="mx-auto max-w-[360px]" />
+            <h3 className="h2">{p.matching.h3}</h3>
+            <p className="measure mt-4">{p.matching.body}</p>
             <Facts items={p.matching.facts} />
-            <p className="mt-5 text-muted">{p.matching.note}</p>
+            <p className="mt-5">{p.matching.note}</p>
             <a className="link mt-2 gap-1.5" href={plnLinks.matchingRepo} target="_blank" rel="noreferrer">{p.code} <Arrow /></a>
           </div>
+          <div className="lg:col-span-7">
+            <MatchingApp a={c.app} />
+            <p className="mt-3 text-[14px]">{c.app.sample}</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }
 
-const visuals = { map: MapViz, bars: Bars, pipeline: Pipeline, forecast: Forecast }
-
 function ProjectCard({ p, c, lang }) {
-  const V = visuals[p.visual]
   const href = p.live || p.repo
   return (
-    <article className="card card--lift group relative flex flex-col overflow-hidden">
-      <div className="h-[200px] overflow-hidden border-b border-line bg-[#f2f1ed] px-2 py-3 md:h-[290px]">
-        <div className="h-full transition-transform duration-300 group-hover:scale-[1.02]">
-          <V />
-        </div>
+    <article className={`world group relative flex flex-col overflow-hidden ${p.dark ? 'on-dark' : ''}`} style={{ '--world': p.color }}>
+      <div className="px-6 pt-4">
+        <Scene name={p.scene} className="mx-auto max-w-[440px] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]" />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-[20px] font-medium leading-snug tracking-tight">
+      <div className="flex flex-1 flex-col p-6 pt-2 md:p-8 md:pt-2">
+        <h3 className="text-[24px] font-medium leading-tight tracking-tight">
           <a href={href} target="_blank" rel="noreferrer" className="after:absolute after:inset-0 after:content-['']">{p[lang].title}</a>
         </h3>
-        <p className="mt-2">{p[lang].body}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 pt-4">
-          <span className="font-mono text-[13px] text-muted">{p.stack}</span>
+        <p className="measure mt-3">{p[lang].body}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 pt-5">
+          <span className="font-mono text-[13px]">{p.stack}</span>
           <span className="relative z-[1] flex gap-x-5">
             {p.live && <a className="link gap-1.5" href={p.live} target="_blank" rel="noreferrer">{c.projects.live} <Arrow /></a>}
             <a className="link gap-1.5" href={p.repo} target="_blank" rel="noreferrer">{c.projects.code} <Arrow /></a>
@@ -302,16 +279,11 @@ function ProjectCard({ p, c, lang }) {
 
 function Projects({ c, lang }) {
   return (
-    <section id="projects" className="section" style={{ '--h': 2 }}>
-      <div className="wrap g2">
-        <div className="grid content-start">
-          <h2 className="h2 max-w-[20em]">{c.projects.h2} <span className="text-muted">{c.projects.muted}</span></h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {projects.slice(0, 2).map((p) => <ProjectCard key={p.id} p={p} c={c} lang={lang} />)}
-          </div>
-        </div>
-        <div className="grid content-start gap-6 md:grid-cols-2">
-          {projects.slice(2).map((p) => <ProjectCard key={p.id} p={p} c={c} lang={lang} />)}
+    <section id="projects" className="section">
+      <div className="wrap">
+        <h2 className="h2 max-w-[20em]">{c.projects.h2} <span className="text-muted">{c.projects.muted}</span></h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {projects.map((p) => <ProjectCard key={p.id} p={p} c={c} lang={lang} />)}
         </div>
       </div>
     </section>
@@ -385,17 +357,19 @@ function Closing({ c }) {
     ['LinkedIn', profile.linkedin],
   ]
   return (
-    <footer className="section on-dark flex flex-col bg-dark text-dark-ink">
+    <footer className="section on-color flex flex-col overflow-hidden bg-action text-white">
       <div className="wrap flex flex-1 flex-col justify-between gap-16">
-        <div>
-          <p className="text-[clamp(44px,6vw+16px,112px)] font-medium leading-[0.95] tracking-[-0.05em]">{profile.name}</p>
-          <p className="lead mt-8 text-[#d6d4cc]">{c.close.line}</p>
-          <div className="btn-row mt-8 flex flex-wrap gap-3">
-            <a href={profile.cv} download className="btn btn--primary">{c.cv}</a>
-            <a href={profile.email} className="btn btn--secondary">{c.close.email}</a>
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="h1"><span className="block text-sun">{c.close.thanks}</span> {c.close.line}</h2>
+            <div className="btn-row mt-9 flex flex-wrap gap-3">
+              <a href={profile.email} className="btn btn--primary">{c.close.email}</a>
+              <a href={profile.cv} download className="btn btn--secondary">{c.cv}</a>
+            </div>
           </div>
+          <Scene name="cheer" className="mx-auto max-w-[480px] lg:col-span-5" />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-[14px] text-[#b5b3aa]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-6 text-[14px] text-[#dbe5ff]">
           <span>© {new Date().getFullYear()} {profile.name} · {c.close.legal}</span>
           <span className="flex gap-6">
             {links.map(([label, href]) => (
@@ -422,14 +396,14 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = `${profile.name} · ${c.hero.h1}`
+    document.title = `${profile.name} · ${c.title}`
   }, [lang, c])
 
   return (
     <>
       <Nav c={c} lang={lang} setLang={setLang} />
       <main>
-        <Hero c={c} a={c.app} />
+        <Hero c={c} />
         <Pln c={c} lang={lang} />
         <Projects c={c} lang={lang} />
         <Experience c={c} lang={lang} />

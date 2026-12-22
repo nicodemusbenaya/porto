@@ -3,17 +3,18 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /*
-  Built to the taste-skill rules (Leonxlnx/taste-skill 2.5), applied by hand.
-  Kind: software (data and AI tools). Palette: stone-blueprint. Pairing: manrope + JetBrains Mono.
-  Radius: soft 8/12/20. Buttons: solid. Rhythm: dark-band. Footer: footer-dark, close-type.
+  A cobalt cover and closing with the 3D mascot, and one colour world per project.
+  Pairing: Manrope + JetBrains Mono. Radius: 8 / 16 / 28. 3D sources: tools/3d.
 */
 @theme {
   --font-sans: 'Manrope Variable', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-bg: #dfdedb;
-  --color-surface: #d3d2ce;
-  --color-card: #ecebe7;
+  --color-bg: #f6f6f3;
+  --color-mint: #bfe8d6;
+  --color-lilac: #d9cffb;
+  --color-sun: #ffc93c;
+  --color-card: #ffffff;
   --color-ink: #26251e;
   --color-muted: #5f5d55;
   --color-line: rgb(38 37 30 / 0.14);
@@ -62,20 +63,11 @@ body {
   z-index: 1;
 }
 
-/* One section per screen: exactly 1 or 2 screens from 1024 up, grows below. */
-.section {
-  padding-top: var(--padt);
-  padding-bottom: var(--padb);
-  min-height: calc(var(--h, 1) * 100lvh);
-}
+/* Sections fit their content; --screen ones fill the screen on desktop. */
+.section { padding-top: var(--padt); padding-bottom: var(--padb); }
 @media (min-width: 1024px) {
-  .section { height: calc(var(--h, 1) * 100svh); min-height: 0; overflow: clip; }
-}
-.g2 { display: grid; grid-template-rows: 1fr 1fr; height: 100%; }
-.g2 > :last-child { padding-top: var(--padt); }
-@media (max-width: 1023px) {
-  .g2 { display: block; }
-  .g2 > :last-child { padding-top: 64px; }
+  .section { padding-bottom: 104px; }
+  .section--screen { min-height: 100svh; display: grid; align-items: center; }
 }
 
 h1, h2, h3 { font-weight: 500; text-wrap: balance; }
@@ -106,6 +98,12 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
   .btn-row .btn { width: 100%; }
 }
 
+/* On the cobalt cover: yellow primary, white outline. */
+.on-color .btn--primary { background: var(--color-sun); color: var(--color-ink); }
+.on-color .btn--primary:hover { background: #ffd768; }
+.on-color .btn--secondary { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+.on-color .btn--secondary:hover { border-color: #fff; }
+
 /* Links: underline draws on hover. */
 .link {
   color: var(--color-action); font-weight: 500; text-decoration: none;
@@ -114,12 +112,16 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
   display: inline-flex; align-items: center; min-height: 44px;
 }
 .link:hover { background-size: 100% 1px; }
-.on-dark .link { color: #9db6f5; }
+.on-dark .link, .on-color .link { color: #fff; }
+.bg-mint .link, .bg-lilac .link, .world:not(.on-dark) .link { color: var(--color-ink); background-size: 100% 1px; background-position: 0 calc(100% - 9px); }
 
-/* Cards: one recipe, lift 2px when linked. */
-.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 20px; }
-.card--lift { transition: transform 200ms ease, box-shadow 200ms ease; }
-.card--lift:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(38 37 30 / 0.45); }
+/* Cards. */
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 16px; }
+
+/* A project world: its own colour behind its own 3D scene. */
+.world { background: var(--world); border-radius: 28px; }
+.world.on-dark { color: #fff; }
+.scene { display: block; width: 100%; height: auto; }
 
 /* App frame for live product UI. */
 .app-frame { background: #f7f7f5; border: 1px solid var(--color-line); border-radius: 16px; overflow: hidden; }
@@ -134,11 +136,6 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 [data-enter] > *:nth-child(4) { animation-delay: 240ms; }
 [data-enter] > *:nth-child(5) { animation-delay: 320ms; }
 
-/* Card loop: the matching pulse runs along the diagram lines, 3 s. */
-@keyframes pulse-run { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
-.pulse { stroke-dasharray: 8 112; animation: pulse-run 3s linear infinite; }
-.loop-host:hover .pulse { animation-duration: 3s; animation-delay: -0s; }
-
 /* Score bars fill once the hero has entered. */
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .bar-fill { transform-origin: left; animation: fill 900ms 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -148,9 +145,14 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 .skip-link { position: absolute; left: var(--gut); top: 12px; transform: translateY(-200%); background: var(--color-ink); color: var(--color-dark-ink); padding: 10px 16px; border-radius: 8px; z-index: 20; }
 .skip-link:focus { transform: none; }
 
+.on-color *:focus-visible, .on-dark *:focus-visible { outline-color: #fff; }
 *:focus-visible { outline: 2px solid var(--color-action); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: #c9d6f7; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.mascot { position: relative; width: 100%; max-width: min(680px, 78svh); aspect-ratio: 1; margin-inline: auto; }
+.mascot > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mascot > canvas { touch-action: pan-y; }
