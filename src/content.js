@@ -13,12 +13,15 @@ export const profile = {
 export const t = {
   en: {
     nav: { pln: 'PLN', projects: 'Projects', experience: 'Experience', tools: 'Tools' },
+    title: 'Data and AI engineer in Jakarta',
     cv: 'Download CV',
     skip: 'Skip to content',
     langLabel: 'Language',
     hero: {
-      notice: 'Intern at PT PLN (Persero) UPS since July 2026',
-      h1: 'Data and AI engineer in Jakarta',
+      notice: 'Data and AI engineer in Jakarta, intern at PT PLN (Persero) UPS',
+      hi: 'Hi, I’m Nicodemus.',
+      h1: 'I turn messy data into tools people use.',
+      mascot: 'A cheerful 3D robot made of database discs, with a plug for a tail, holding a small bar chart',
       lead: 'I build pipelines, models and web apps from operational data. At PLN UPS my tools run facility inspections and match staff competencies to 72 SKKNI and SKTTK units.',
       secondary: 'See the projects',
     },
@@ -33,6 +36,7 @@ export const t = {
       dims: ['Elements', 'Performance criteria', 'Scope'],
       reviewer: 'Sent to the assessor',
       model: 'multilingual E5 + Qwen 2.5 on Ollama',
+      sample: 'Sample rows for illustration, not PLN data.',
     },
     pln: {
       h2: 'Two tools in daily use at PLN UPS.',
@@ -49,7 +53,6 @@ export const t = {
         facts: ['72 standard units', 'Score 0 to 100', 'Runs offline'],
         note: 'The division manager used its matching output.',
       },
-      diagram: { input: 'PLN competency', engine: 'Embedding search + LLM check', lanes: ['Strong match, 75+', 'Assessor review, 50 to 74', 'No match, under 50'] },
       code: 'Read the code',
     },
     projects: {
@@ -66,6 +69,7 @@ export const t = {
       more: 'Smaller projects',
     },
     close: {
+      thanks: 'Thanks for stopping by!',
       line: 'Open to data and AI internships and junior roles.',
       email: 'Email me',
       legal: 'Product names and logos are trademarks of their owners.',
@@ -73,12 +77,15 @@ export const t = {
   },
   id: {
     nav: { pln: 'PLN', projects: 'Proyek', experience: 'Pengalaman', tools: 'Perkakas' },
+    title: 'Data dan AI engineer di Jakarta',
     cv: 'Unduh CV',
     skip: 'Langsung ke isi',
     langLabel: 'Bahasa',
     hero: {
-      notice: 'Magang di PT PLN (Persero) UPS sejak Juli 2026',
-      h1: 'Data dan AI engineer di Jakarta',
+      notice: 'Data dan AI engineer di Jakarta, magang di PT PLN (Persero) UPS',
+      hi: 'Halo, saya Nicodemus.',
+      h1: 'Saya mengubah data berantakan jadi alat yang dipakai orang.',
+      mascot: 'Robot 3D ceria dari tumpukan cakram database, berekor colokan listrik, membawa diagram batang kecil',
       lead: 'Saya membangun pipeline, model, dan aplikasi web dari data operasional. Di PLN UPS, alat buatan saya menjalankan inspeksi fasilitas dan mencocokkan kompetensi pegawai dengan 72 unit SKKNI dan SKTTK.',
       secondary: 'Lihat proyeknya',
     },
@@ -93,6 +100,7 @@ export const t = {
       dims: ['Elemen', 'KUK', 'Batasan variabel'],
       reviewer: 'Dikirim ke asesor',
       model: 'multilingual E5 + Qwen 2.5 di Ollama',
+      sample: 'Baris contoh untuk ilustrasi, bukan data PLN.',
     },
     pln: {
       h2: 'Dua alat yang dipakai setiap hari di PLN UPS.',
@@ -109,7 +117,6 @@ export const t = {
         facts: ['72 unit standar', 'Skor 0 sampai 100', 'Berjalan offline'],
         note: 'Manajer divisi memakai hasil pencocokannya.',
       },
-      diagram: { input: 'Kompetensi PLN', engine: 'Embedding search + cek LLM', lanes: ['Cocok kuat, 75+', 'Review asesor, 50 sampai 74', 'Tidak cocok, di bawah 50'] },
       code: 'Baca kodenya',
     },
     projects: {
@@ -126,6 +133,7 @@ export const t = {
       more: 'Proyek kecil lainnya',
     },
     close: {
+      thanks: 'Makasih sudah mampir!',
       line: 'Terbuka untuk magang dan posisi junior di bidang data dan AI.',
       email: 'Kirim email',
       legal: 'Nama produk dan logo adalah merek dagang pemiliknya.',
@@ -142,7 +150,8 @@ export const plnLinks = {
 export const projects = [
   {
     id: 'infratrack',
-    visual: 'map',
+    scene: 'infratrack',
+    color: '#bcd9ff',
     live: 'https://infra-track-iota.vercel.app',
     repo: 'https://github.com/nicodemusbenaya/InfraTrack-CC',
     stack: 'React · Supabase · Roboflow',
@@ -151,7 +160,8 @@ export const projects = [
   },
   {
     id: 'karhutla',
-    visual: 'bars',
+    scene: 'karhutla',
+    color: '#ffc4b8',
     live: 'https://sentimen-karhutla.streamlit.app',
     repo: 'https://github.com/nicodemusbenaya/karhutla-sentiment',
     stack: 'PyTorch · IndoBERT · Streamlit',
@@ -160,7 +170,9 @@ export const projects = [
   },
   {
     id: 'nyc',
-    visual: 'pipeline',
+    scene: 'taxi',
+    color: '#17276b',
+    dark: true,
     repo: 'https://github.com/nicodemusbenaya/Tugas-Big-Data-2',
     stack: 'Databricks · PySpark · MLflow',
     en: { title: 'Lakehouse for NYC taxi trips', body: 'Bronze, silver and gold tables on Databricks feed an hourly pickup dashboard and a trip duration model tracked in MLflow.' },
@@ -168,7 +180,8 @@ export const projects = [
   },
   {
     id: 'compfest',
-    visual: 'forecast',
+    scene: 'power',
+    color: '#ffdc73',
     repo: 'https://github.com/nicodemusbenaya/Electricity-Consumption-Prediction-Dashboard-COMPFEST-17',
     stack: 'XGBoost · FastAPI · React',
     en: { title: 'Electricity demand forecast for Jakarta', body: 'Six regression models compared with five-fold cross-validation; the best one serves 15-day predictions from Open-Meteo weather.' },

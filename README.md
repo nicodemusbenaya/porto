@@ -19,4 +19,13 @@ npm run dev
 
 ## Design
 
-Built to the rules of [taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5, applied by hand: one section per screen, equal edges, the work shown as live HTML UI, real tool icons (Simple Icons), one accent, hover lift and press, a hero entrance and no scroll fade-ins.
+A cobalt cover and closing with a 3D mascot, and one colour world per project. Colours live in `src/index.css` and, per project, in `src/content.js`.
+
+The 3D scenes are modelled in code in `tools/3d/scenes.py` and rendered with Blender Cycles to `public/3d`. To change one (Python 3.13):
+
+```bash
+pip install bpy==5.3.1 pillow
+python tools/3d/scenes.py taxi --size 1000 --samples 64 --out out   # one scene, or a comma separated list
+python tools/3d/scenes.py hero --size 900 --samples 64 --out out --yaw $(seq -36 4 36)   # mascot rotation
+python tools/3d/export.py out public/3d
+```
